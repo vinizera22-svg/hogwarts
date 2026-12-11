@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Teste seus conhecimentos sobre o mundo de Harry Potter.">
+  <title>Hogwarts Archives — Quiz Mágico</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="ambient ambient-one"></div>
+  <div class="ambient ambient-two"></div>
+
+  <header class="topbar">
+    <a class="brand" href="#"><span class="crest">✦</span><span>HOGWARTS <small>ARCHIVES OF MAGIC</small></span></a>
+    <span class="top-tag">EDIÇÃO ESPECIAL · QUIZ</span>
+  </header>
+
+  <main class="page">
+    <section class="intro">
+      <p class="kicker">ESCOLA DE MAGIA E BRUXARIA</p>
+      <h1>Seu conhecimento<br>é <em>mágico?</em></h1>
+      <p class="intro-text">Entre nos arquivos de Hogwarts, descubra personagens do mundo bruxo e prove que você conhece essa história.</p>
+      <div class="ornament"><span></span> ✧ <span></span></div>
+    </section>
+
+    <section class="quiz-shell">
+      <div class="quiz-top">
+        <div class="quiz-label"><span class="gold-dot"></span> DESAFIO DOS PERSONAGENS</div>
+        <div class="question-counter" id="question-counter">PREPARANDO...</div>
+      </div>
+
+      <div id="loading" class="loading">
+        <div class="spinner"></div>
+        <p>Consultando os arquivos mágicos...</p>
+      </div>
+
+      <div id="start-screen" class="screen" hidden>
+        <div class="book-icon">✧</div>
+        <p class="kicker">VOCÊ FOI CONVOCADO</p>
+        <h2>Está pronto para o desafio?</h2>
+        <p>Serão 10 perguntas sobre personagens. Observe as imagens, escolha uma alternativa e acumule pontos.</p>
+        <button id="start-button" class="primary-button">Começar o quiz <span>→</span></button>
+      </div>
+
+      <div id="question-screen" class="screen" hidden>
+        <div class="progress-track"><div id="progress-bar"></div></div>
+        <div class="question-layout">
+          <div class="character-frame">
+            <div class="frame-corner corner-tl"></div><div class="frame-corner corner-br"></div>
+            <img id="character-image" src="" alt="Personagem do quiz">
+            <span class="image-caption">ARQUIVO CONFIDENCIAL</span>
+          </div>
+          <div class="question-content">
+            <p class="kicker" id="question-kicker">PERGUNTA 01</p>
+            <h2>Qual é o nome deste personagem?</h2>
+            <p class="hint">Observe a imagem e escolha a resposta correta.</p>
+            <div id="answers" class="answers"></div>
+            <p id="answer-feedback" class="answer-feedback" aria-live="polite"></p>
+            <button id="next-button" class="primary-button" disabled>Próxima pergunta <span>→</span></button>
+          </div>
+        </div>
+      </div>
+
+      <div id="result-screen" class="screen result-screen" hidden>
+        <div class="result-symbol">✦</div>
+        <p class="kicker">FIM DO DESAFIO</p>
+        <h2 id="result-title">Muito bem!</h2>
+        <p class="result-score"><strong id="final-score">0</strong><span> / 10 acertos</span></p>
+        <p id="result-message" class="result-message"></p>
+        <button id="restart-button" class="primary-button">Jogar novamente <span>↻</span></button>
+      </div>
+
+      <div id="error-screen" class="screen" hidden>
+        <div class="book-icon">!</div>
+        <h2>Os arquivos estão indisponíveis.</h2>
+        <p>A API pode estar demorando para responder. Verifique sua conexão e tente novamente.</p>
+        <button id="retry-button" class="primary-button">Tentar novamente <span>↻</span></button>
+      </div>
+    </section>
+    <p class="disclaimer">PROJETO EDUCACIONAL · DADOS CARREGADOS DE UMA API PÚBLICA</p>
+  </main>
+
+  <footer><span>HOGWARTS ARCHIVES</span><span>MAGIC LIVES HERE</span></footer>
+  <script src="script.js"></script>
+</body>
+</html>
